@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Filtering</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/products.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="nav-container">
+                <h1 class="nav-logo">MyPortfolio</h1>
+                <ul class="nav-menu">
+                    <li class="nav-item">
+                        <a href="index.html" class="nav-link">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="about.html" class="nav-link">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="projects.html" class="nav-link">Projects</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="todo.html" class="nav-link">To-Do App</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="products.html" class="nav-link">Products</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="contact.html" class="nav-link">Contact</a>
+                    </li>
+                </ul>
+                <div class="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="products-content">
+            <div class="container">
+                <h2>Product Filtering & Sorting</h2>
+                <p>Filter and sort products by various criteria. Your selections will be saved in localStorage.</p>
+                
+                <div class="products-controls">
+                    <div class="filter-section">
+                        <h3>Filter by Category</h3>
+                        <div id="categoryFilters" class="filter-options"></div>
+                    </div>
+                    
+                    <div class="filter-section">
+                        <h3>Filter by Price</h3>
+                        <div class="price-filter">
+                            <label for="minPrice">Min Price: $<span id="minPriceValue">0</span></label>
+                            <input type="range" id="minPrice" min="0" max="1000" value="0">
+                            
+                            <label for="maxPrice">Max Price: $<span id="maxPriceValue">1000</span></label>
+                            <input type="range" id="maxPrice" min="0" max="1000" value="1000">
+                        </div>
+                    </div>
+                    
+                    <div class="sort-section">
+                        <h3>Sort By</h3>
+                        <select id="sortSelect">
+                            <option value="name-asc">Name (A-Z)</option>
+                            <option value="name-desc">Name (Z-A)</option>
+                            <option value="price-asc">Price (Low to High)</option>
+                            <option value="price-desc">Price (High to Low)</option>
+                            <option value="rating-asc">Rating (Low to High)</option>
+                            <option value="rating-desc">Rating (High to Low)</option>
+                        </select>
+                    </div>
+                    
+                    <button id="resetFilters" class="btn-secondary">Reset Filters</button>
+                </div>
+                
+                <div class="products-display">
+                    <div class="products-header">
+                        <h3>Products</h3>
+                        <span id="productCount">0 products found</span>
+                    </div>
+                    
+                    <div id="productsGrid" class="products-grid"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2023 MyPortfolio. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/products.js"></script>
+</body>
+</html>
